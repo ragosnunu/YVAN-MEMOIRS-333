@@ -836,6 +836,8 @@ A digital archive of thoughts, images and creations.
     /* =======================================================================
        ARCHIVE DATA (12 CURATED ITEMS ACROSS 5 CATEGORIES)
        ======================================================================= */
+    const REPO_IMAGES_BASE = 'https://raw.githubusercontent.com/ragosnunu/YVAN-MEMOIRS-333/main/Imagens/';
+
     const ARCHIVE_ITEMS = [
       {
         id: 'mem-01',
@@ -846,7 +848,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Ink & Paper',
         desc: 'Estudo em nanquim sobre papel algodão explorando sombras duras e luz de monitor.',
         notes: 'Digitalizado a 600 DPI sem correção de contraste.',
-        img: 'https://placehold.co/600x720/111111/FFFFFF?text=ARTWORK+01'
+        img: `${REPO_IMAGES_BASE}01.jpg`
       },
       {
         id: 'mem-02',
@@ -857,7 +859,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Print & Zines',
         desc: 'Cartaz tipográfico inspirado em manuais de software e tabelas ASCII.',
         notes: 'Tiragem limitada de 50 cópias em risografia.',
-        img: 'https://placehold.co/600x800/000080/FFFFFF?text=GRAPHIC+02'
+        img: `${REPO_IMAGES_BASE}02.jpg`
       },
       {
         id: 'mem-03',
@@ -868,7 +870,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Night Roll',
         desc: 'Registro noturno através do vidro traseiro de um ônibus urbano.',
         notes: 'Filme Kodak Ultramax 400 puxado +1 stop.',
-        img: 'https://placehold.co/800x600/2B3A42/E0F2FE?text=PHOTO+03'
+        img: `${REPO_IMAGES_BASE}03.jpg`
       },
       {
         id: 'mem-04',
@@ -879,7 +881,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Sound & Object',
         desc: 'Direção criativa e embalagem física para uma edição de fitas cassete experimentais.',
         notes: 'Inclui encarte dobrável em papel reciclado.',
-        img: 'https://placehold.co/700x700/808080/FFFFFF?text=PROJECT+04'
+        img: `${REPO_IMAGES_BASE}04.jpg`
       },
       {
         id: 'mem-05',
@@ -890,7 +892,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Early Web',
         desc: 'Fragmento de memória sobre cabos trançados, cheiro de poeira e madrugadas online.',
         notes: 'Arquivo recuperado de um CD-R gravado em 2004.',
-        img: 'https://placehold.co/800x560/008080/FFFFFF?text=MEMORY+05'
+        img: `${REPO_IMAGES_BASE}05.jpg`
       },
       {
         id: 'mem-06',
@@ -901,7 +903,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Ink & Paper',
         desc: 'Pintura rápida em guache com paleta reduzida de azul cobalto e cinza.',
         notes: 'Feito durante viagem de trem.',
-        img: 'https://placehold.co/640x640/1D4ED8/DBEAFE?text=ARTWORK+06'
+        img: `${REPO_IMAGES_BASE}06.jpg`
       },
       {
         id: 'mem-07',
@@ -912,7 +914,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Print & Zines',
         desc: 'Sistema modular de grid para encartes de coletâneas independentes.',
         notes: 'Tipografia condensada e caixas de 1px.',
-        img: 'https://placehold.co/720x540/C0C0C0/111111?text=GRAPHIC+07'
+        img: `${REPO_IMAGES_BASE}07.jpg`
       },
       {
         id: 'mem-08',
@@ -923,7 +925,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Night Roll',
         desc: 'Geometria brutalista capturada no fim da tarde.',
         notes: 'Lente 28mm manual.',
-        img: 'https://placehold.co/600x750/404040/F3F4F6?text=PHOTO+08'
+        img: `${REPO_IMAGES_BASE}08.jpg`
       },
       {
         id: 'mem-09',
@@ -934,7 +936,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Sound & Object',
         desc: 'Instalação digital e física combinando monitor CRT, fita térmica e mini-alto-falantes.',
         notes: 'Exibido em mostra independente.',
-        img: 'https://placehold.co/800x620/0F172A/38BDF8?text=PROJECT+09'
+        img: `${REPO_IMAGES_BASE}09.jpg`
       },
       {
         id: 'mem-10',
@@ -945,7 +947,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Early Web',
         desc: 'Composição escaneada com ingressos de cinema, metrô e anotações de bolso.',
         notes: 'Parte do diário visual de outono.',
-        img: 'https://placehold.co/650x800/DFDFDF/111111?text=MEMORY+10'
+        img: `${REPO_IMAGES_BASE}10.jpg`
       },
       {
         id: 'mem-11',
@@ -956,7 +958,7 @@ A digital archive of thoughts, images and creations.
         collection: 'Ink & Paper',
         desc: 'Carvão comprimido sobre papel cinza.',
         notes: 'Fixado com verniz fosco.',
-        img: 'https://placehold.co/700x780/18181B/E4E4E7?text=ARTWORK+11'
+        img: `${REPO_IMAGES_BASE}11.jpg`
       },
       {
         id: 'mem-12',
@@ -967,9 +969,25 @@ A digital archive of thoughts, images and creations.
         collection: 'Early Web',
         desc: 'Registro rápido de placas, setas e sinais urbanos.',
         notes: 'Referência para futura identidade visual.',
-        img: 'https://placehold.co/800x580/1E3A8A/FFFFFF?text=MEMORY+12'
+        img: `${REPO_IMAGES_BASE}12.jpg`
       }
     ];
+
+    function shuffleArray(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function applyRandomImageOrder() {
+      const shuffledImages = shuffleArray(ARCHIVE_ITEMS.map(item => item.img));
+      ARCHIVE_ITEMS.forEach((item, index) => {
+        item.img = shuffledImages[index];
+      });
+    }
 
     /* =======================================================================
        APPLICATION STATE
@@ -1461,6 +1479,7 @@ A digital archive of thoughts, images and creations.
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyRandomImageOrder();
       renderView();
       initWindowDragging();
       updateClock();
