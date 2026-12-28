@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YVAN_MEMOIRS.exe — Digital Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       YVAN MEMOIRS — WINDOWS 98 DESIGN SYSTEM & CUSTOM STYLES
+       ========================================================================= */
+    :root {
+      --win-gray: #C0C0C0;
+      --win-light: #DFDFDF;
+      --win-dark: #808080;
+      --win-darker: #404040;
+      --win-white: #FFFFFF;
+      --win-black: #111111;
+      --win-navy: #000080;
+      --win-teal: #008080;
+      --win-highlight: #000080;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--win-teal);
+      /* Subtle low-res dithered desktop texture */
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 4px 4px;
+      background-position: 0 0, 2px 2px;
+      font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+      color: var(--win-black);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Classic 3D Bevel Borders */
+    .bevel-out {
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-white);
+      border-left: 2px solid var(--win-white);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset 1px 1px 0 var(--win-light), inset -1px -1px 0 var(--win-dark);
+    }
+
+    .bevel-in {
+      background-color: var(--win-white);
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-white);
+      border-bottom: 2px solid var(--win-white);
+      box-shadow: inset 1px 1px 0 var(--win-darker);
+    }
+
+    .bevel-btn {
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-white);
+      border-left: 2px solid var(--win-white);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset 1px 1px 0 var(--win-light);
+      cursor: pointer;
+      transition: none;
+    }
+
+    .bevel-btn:hover {
+      background-color: #CACACA;
+    }
+
+    .bevel-btn:active,
+    .bevel-btn.pressed {
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-white);
+      border-bottom: 2px solid var(--win-white);
+      box-shadow: inset 1px 1px 0 var(--win-dark);
+      padding-top: 1px;
+    }
+
+    /* Title Bar */
+    .title-bar {
+      background: linear-gradient(90deg, #000080 0%, #102898 85%, #3050C0 100%);
+      color: var(--win-white);
+      padding: 3px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+      cursor: grab;
+    }
+
+    .title-bar.inactive {
+      background: linear-gradient(90deg, #808080 0%, #9A9A9A 100%);
+    }
+
+    .title-bar:active {
+      cursor: grabbing;
+    }
+
+    .win-control-btn {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--win-black);
+    }
+
+    /* Retro Scrollbars */
+    .win-scroll::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+    .win-scroll::-webkit-scrollbar-track {
+      background-color: var(--win-light);
+      background-image: linear-gradient(45deg, #C0C0C0 25%, transparent 25%),
+        linear-gradient(-45deg, #C0C0C0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #C0C0C0 75%),
+        linear-gradient(-45deg, transparent 75%, #C0C0C0 75%);
+      background-size: 4px 4px;
+    }
+    .win-scroll::-webkit-scrollbar-thumb {
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-white);
+      border-left: 2px solid var(--win-white);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+    }
+
+    /* Menu Bar & Dropdowns */
+    .menu-item {
+      position: relative;
+      padding: 2px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .menu-item:hover,
+    .menu-item.open {
+      background-color: var(--win-navy);
+      color: var(--win-white);
+    }
+    .menu-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      z-index: 120;
+      padding: 2px;
+      color: var(--win-black);
+      font-weight: 400;
+    }
+    .menu-option {
+      padding: 5px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .menu-option:hover {
+      background-color: var(--win-navy);
+      color: var(--win-white);
+    }
+    .menu-divider {
+      height: 1px;
+      background-color: var(--win-dark);
+      border-bottom: 1px solid var(--win-white);
+      margin: 3px 2px;
+    }
+
+    /* Gallery Grid Cards */
+    .gallery-tile {
+      position: relative;
+      background: var(--win-light);
+      border: 1px solid var(--win-dark);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-tile:hover .tile-overlay {
+      opacity: 1;
+    }
+    .tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 128, 0.78);
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.12s steps(2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px;
+      font-size: 11px;
+    }
+
+    /* Floating Windows */
+    .win-window {
+      position: fixed;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      max-width: calc(100vw - 16px);
+      max-height: calc(100vh - 54px);
+    }
+
+    /* Taskbar */
+    .taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 4px;
+    }
+
+    /* Desktop Icons */
+    .desktop-icon {
+      width: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 4px;
+      cursor: pointer;
+      color: #FFFFFF;
+      font-size: 11px;
+      text-shadow: 1px 1px 1px #000000;
+    }
+    .desktop-icon:hover span {
+      background-color: var(--win-navy);
+    }
+
+    /* CRT Scanline Subtle Overlay (optional toggle) */
+    .crt-scanlines::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.04) 0px,
+        rgba(0, 0, 0, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      right: 12px;
+      bottom: 48px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 300px;
+    }
+
+    /* Maximized Main Window */
+    .main-maximized {
+      top: 6px !important;
+      left: 6px !important;
+      width: calc(100vw - 12px) !important;
+      height: calc(100vh - 48px) !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+  </style>
+</head>
+<body class="crt-scanlines">
+
+  <!-- Desktop Shortcuts (visible on larger screens behind/around main window) -->
+  <div class="hidden lg:flex flex-col gap-3 fixed top-4 left-4 z-10">
+    <div class="desktop-icon" onclick="openWindow('about')" title="Abrir ABOUT_YVAN.exe">
+      <!-- Pixel Computer Icon -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="4" width="22" height="16" fill="#C0C0C0" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="7" width="16" height="10" fill="#000080"/>
+        <path d="M10 14L13 10L16 13L19 9L22 15H10Z" fill="#00FFFF"/>
+        <rect x="11" y="20" width="10" height="3" fill="#808080" stroke="#111111" stroke-width="1.5"/>
+        <rect x="4" y="23" width="24" height="5" fill="#C0C0C0" stroke="#111111" stroke-width="2"/>
+      </svg>
+      <span>ABOUT_YVAN.exe</span>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('contact')" title="Abrir CONTACT.exe">
+      <!-- Pixel Mail Icon -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="7" width="26" height="18" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M4 8L16 18L28 8" stroke="#000080" stroke-width="2"/>
+        <path d="M4 24L12 16M28 24L20 16" stroke="#808080" stroke-width="1.5"/>
+      </svg>
+      <span>CONTACT.exe</span>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('readme')" title="Abrir README.TXT">
+      <!-- Pixel Text File Icon -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 3H20L26 9V29H6V3Z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M20 3V9H26" fill="#C0C0C0" stroke="#111111" stroke-width="2"/>
+        <line x1="10" y1="15" x2="22" y2="15" stroke="#111111" stroke-width="1.5"/>
+        <line x1="10" y1="19" x2="22" y2="19" stroke="#111111" stroke-width="1.5"/>
+        <line x1="10" y1="23" x2="18" y2="23" stroke="#111111" stroke-width="1.5"/>
+      </svg>
+      <span>README.TXT</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APPLICATION WINDOW: YVAN_MEMOIRS.exe
+       ===================================================================== -->
+  <main id="mainWindow" class="win-window bevel-out" style="top: 20px; left: 50%; transform: translateX(-50%); width: min(940px, calc(100vw - 16px)); height: calc(100vh - 60px); z-index: 50;" onmousedown="focusWindow('main')">
+    <!-- Title Bar -->
+    <header id="mainTitleBar" class="title-bar">
+      <div class="flex items-center gap-2">
+        <!-- App Icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="1" width="14" height="14" fill="#C0C0C0" stroke="#111111"/>
+          <rect x="3" y="3" width="10" height="7" fill="#000080"/>
+          <circle cx="6" cy="6" r="1.5" fill="#FFFF00"/>
+          <rect x="3" y="11" width="10" height="2" fill="#808080"/>
+        </svg>
+        <span>YVAN_MEMOIRS.exe</span>
+      </div>
+      <div class="flex items-center gap-1" onmousedown="event.stopPropagation()">
+        <button class="bevel-btn win-control-btn" onclick="minimizeMain()" title="Minimizar">_</button>
+        <button class="bevel-btn win-control-btn" onclick="toggleMaximizeMain()" title="Maximizar">□</button>
+        <button class="bevel-btn win-control-btn" onclick="showGoodbyeDialog()" title="Fechar">×</button>
+      </div>
+    </header>
+
+    <!-- Menu Bar -->
+    <nav class="flex flex-wrap items-center bg-[#C0C0C0] border-b border-[#808080] px-1 py-0.5 relative" onmousedown="event.stopPropagation()">
+      <!-- File -->
+      <div class="menu-item" data-menu="file" onclick="toggleMenu('file')">
+        <u>F</u>ile
+        <div id="menu-file" class="menu-dropdown bevel-out hidden">
+          <div class="menu-option" onclick="openWindow('about'); closeMenus();">
+            <span>Open ABOUT_YVAN.exe</span><span class="text-[10px] opacity-70">Ctrl+A</span>
+          </div>
+          <div class="menu-option" onclick="openWindow('contact'); closeMenus();">
+            <span>Open CONTACT.exe</span><span class="text-[10px] opacity-70">Ctrl+K</span>
+          </div>
+          <div class="menu-option" onclick="openWindow('readme'); closeMenus();">
+            <span>Open README.TXT</span>
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-option" onclick="pushToast('Archive export ready (JSON snapshot).'); closeMenus();">
+            <span>Export Archive Log</span>
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-option" onclick="showGoodbyeDialog(); closeMenus();">
+            <span>Exit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit -->
+      <div class="menu-item" data-menu="edit" onclick="toggleMenu('edit')">
+        <u>E</u>dit
+        <div id="menu-edit" class="menu-dropdown bevel-out hidden">
+          <div class="menu-option" onclick="copyArchiveUrl(); closeMenus();">
+            <span>Copy Archive URL</span>
+          </div>
+          <div class="menu-option" onclick="clearCategoryFilter(); closeMenus();">
+            <span>Reset Filters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- View -->
+      <div class="menu-item" data-menu="view" onclick="toggleMenu('view')">
+        <u>V</u>iew
+        <div id="menu-view" class="menu-dropdown bevel-out hidden">
+          <div class="menu-option" onclick="setViewMode('grid'); closeMenus();">
+            <span>Grid View</span><span id="check-grid">✓</span>
+          </div>
+          <div class="menu-option" onclick="setViewMode('list'); closeMenus();">
+            <span>List View</span><span id="check-list"></span>
+          </div>
+          <div class="menu-option" onclick="setViewMode('location'); closeMenus();">
+            <span>Location Map</span><span id="check-location"></span>
+          </div>
+          <div class="menu-option" onclick="setViewMode('archive'); closeMenus();">
+            <span>Archive Collections</span><span id="check-archive"></span>
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-option" onclick="toggleCRT(); closeMenus();">
+            <span>CRT Scanlines</span><span id="check-crt">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="menu-item" data-menu="options" onclick="toggleMenu('options')">
+        <u>O</u>ptions
+        <div id="menu-options" class="menu-dropdown bevel-out hidden">
+          <div class="menu-option" onclick="toggleFollow(); closeMenus();">
+            <span>Toggle Follow Status</span>
+          </div>
+          <div class="menu-option" onclick="toggleSoundFX(); closeMenus();">
+            <span>Retro Click Sound</span><span id="check-sound">✓</span>
+          </div>
+          <div class="menu-option" onclick="openRandomMemory(); closeMenus();">
+            <span>Surprise Memory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Help -->
+      <div class="menu-item" data-menu="help" onclick="toggleMenu('help')">
+        <u>H</u>elp
+        <div id="menu-help" class="menu-dropdown bevel-out hidden">
+          <div class="menu-option" onclick="openWindow('readme'); closeMenus();">
+            <span>Archive Guide</span>
+          </div>
+          <div class="menu-option" onclick="openWindow('about'); closeMenus();">
+            <span>About YVAN_MEMOIRS.exe</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Scrollable Inner Workspace -->
+    <div class="flex-1 overflow-y-auto win-scroll p-3 sm:p-5 bg-[#C0C0C0] space-y-4">
+
+      <!-- =================================================================
+           PROFILE HEADER (SOCIAL / ARCHIVE IDENTITY)
+           ================================================================= -->
+      <section class="bevel-in p-4 sm:p-5 bg-[#FFFFFF]">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <!-- Circular Profile Avatar -->
+          <div class="relative shrink-0">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-[#C0C0C0] border-2 border-[#111111] shadow-[inset_1px_1px_0_#FFFFFF]">
+              <img
+                src="https://placehold.co/240x240/000080/FFFFFF?text=YVAN"
+                onerror="this.src='https://placehold.co/240x240/808080/FFFFFF?text=Y'"
+                alt="Yvan avatar"
+                class="w-full h-full object-cover rounded-full border border-[#808080]"
+              />
+            </div>
+            <span class="absolute bottom-0 right-0 bg-[#000080] text-white text-[10px] px-1.5 py-0.5 border border-white font-bold">
+              98.SYS
+            </span>
+          </div>
+
+          <!-- Profile Metadata -->
+          <div class="flex-1 w-full text-center sm:text-left space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 justify-center sm:justify-start">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#111111]">yvanmemoirs</h1>
+              <span class="text-xs px-2 py-0.5 bg-[#DFDFDF] border border-[#808080] text-[#000080] font-bold">
+                YVAN
+              </span>
+
+              <!-- Follow Controls -->
+              <div class="flex items-center justify-center sm:justify-start gap-1.5 mt-1 sm:mt-0">
+                <button id="followBtn" onclick="toggleFollow()" class="bevel-btn px-3 py-1 text-xs font-bold text-[#111111] flex items-center gap-1">
+                  <span id="followIcon">+</span>
+                  <span id="followLabel">Follow</span>
+                </button>
+                <div class="relative">
+                  <button id="followMenuBtn" onclick="toggleFollowDropdown(event)" class="bevel-btn px-2 py-1 text-xs font-bold text-[#111111]" title="Mais opções">
+                    ▾
+                  </button>
+                  <div id="followDropdown" class="menu-dropdown bevel-out hidden right-0 left-auto" style="min-width: 170px;">
+                    <div class="menu-option" onclick="openWindow('about'); hideFollowDropdown();">
+                      <span>View ABOUT_YVAN.exe</span>
+                    </div>
+                    <div class="menu-option" onclick="openWindow('contact'); hideFollowDropdown();">
+                      <span>Open CONTACT.exe</span>
+                    </div>
+                    <div class="menu-option" onclick="copyArchiveUrl(); hideFollowDropdown();">
+                      <span>Copy Profile Link</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-6 text-xs sm:text-sm py-1 border-y border-[#DFDFDF]">
+              <div><strong id="statPosts" class="text-[#000080]">12</strong> <span class="text-[#404040]">posts</span></div>
+              <div><strong class="text-[#000080]">5</strong> <span class="text-[#404040]">categories</span></div>
+              <div><strong id="statFollowers" class="text-[#000080]">1,024</strong> <span class="text-[#404040]">followers</span></div>
+              <div><strong class="text-[#000080]">1998–2026</strong> <span class="text-[#404040]">archive</span></div>
+            </div>
+
+            <!-- Bio -->
+            <div class="text-xs sm:text-sm leading-relaxed text-[#111111]">
+              <p class="font-bold">Visual artist / Designer / Creative mind</p>
+              <p class="text-[#404040]">Collecting moments, images and ideas.</p>
+              <p class="text-[11px] text-[#000080] mt-1">
+                A digital archive of thoughts, images and creations.
+              </p>
+            </div>
+
+            <!-- Quick App Launchers (Mobile & Desktop friendly) -->
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+              <button onclick="openWindow('about')" class="bevel-btn px-2.5 py-1 text-[11px] font-bold">
+                ABOUT_YVAN.exe
+              </button>
+              <button onclick="openWindow('contact')" class="bevel-btn px-2.5 py-1 text-[11px] font-bold">
+                CONTACT.exe
+              </button>
+              <button onclick="openRandomMemory()" class="bevel-btn px-2.5 py-1 text-[11px]">
+                Random Memory
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW SWITCHER BAR (4 ICONS) + CATEGORY FILTERS
+           ================================================================= -->
+      <section class="bevel-out p-2 space-y-2">
+        <div class="grid grid-cols-4 gap-1.5">
+          <button id="tab-grid" onclick="setViewMode('grid')" class="bevel-btn pressed py-2 px-2 flex items-center justify-center gap-1.5 text-xs font-bold">
+            <span>▦</span>
+            <span class="hidden sm:inline">Grid</span>
+          </button>
+          <button id="tab-list" onclick="setViewMode('list')" class="bevel-btn py-2 px-2 flex items-center justify-center gap-1.5 text-xs font-bold">
+            <span>☰</span>
+            <span class="hidden sm:inline">List</span>
+          </button>
+          <button id="tab-location" onclick="setViewMode('location')" class="bevel-btn py-2 px-2 flex items-center justify-center gap-1.5 text-xs font-bold">
+            <span>⌖</span>
+            <span class="hidden sm:inline">Location</span>
+          </button>
+          <button id="tab-archive" onclick="setViewMode('archive')" class="bevel-btn py-2 px-2 flex items-center justify-center gap-1.5 text-xs font-bold">
+            <span>▣</span>
+            <span class="hidden sm:inline">Archive</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="categoryBar" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#808080]">
+          <span class="text-[11px] font-bold text-[#404040] mr-1">FILTER:</span>
+          <button data-cat="ALL" onclick="setCategory('ALL')" class="cat-btn bevel-btn pressed px-2 py-0.5 text-[11px] font-bold">ALL</button>
+          <button data-cat="ARTWORK" onclick="setCategory('ARTWORK')" class="cat-btn bevel-btn px-2 py-0.5 text-[11px]">ARTWORK</button>
+          <button data-cat="GRAPHIC DESIGN" onclick="setCategory('GRAPHIC DESIGN')" class="cat-btn bevel-btn px-2 py-0.5 text-[11px]">GRAPHIC DESIGN</button>
+          <button data-cat="PHOTOGRAPHY" onclick="setCategory('PHOTOGRAPHY')" class="cat-btn bevel-btn px-2 py-0.5 text-[11px]">PHOTOGRAPHY</button>
+          <button data-cat="PROJECTS" onclick="setCategory('PROJECTS')" class="cat-btn bevel-btn px-2 py-0.5 text-[11px]">PROJECTS</button>
+          <button data-cat="MEMORIES" onclick="setCategory('MEMORIES')" class="cat-btn bevel-btn px-2 py-0.5 text-[11px]">MEMORIES</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           DYNAMIC GALLERY / VIEWS CONTAINER
+           ================================================================= -->
+      <section id="viewContainer" class="bevel-in p-3 sm:p-4 bg-[#FFFFFF] min-h-[300px]">
+        <!-- Rendered dynamically by JS -->
+      </section>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="bg-[#C0C0C0] border-t border-[#808080] px-2 py-1 flex items-center justify-between text-[11px] text-[#111111]">
+      <div id="statusText" class="bevel-in px-2 py-0.5 bg-[#C0C0C0] flex-1 mr-2 truncate">
+        Ready — YVAN_MEMOIRS.exe loaded
+      </div>
+      <div class="bevel-in px-2 py-0.5 bg-[#C0C0C0] shrink-0">
+        FAT32 // 98-ARCH
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       FLOATING WINDOW: ABOUT_YVAN.exe
+       ===================================================================== -->
+  <div id="win-about" class="win-window bevel-out hidden" style="top: 72px; left: 8%; width: min(520px, calc(100vw - 24px));" onmousedown="focusWindow('about')">
+    <div class="title-bar" data-drag="win-about">
+      <div class="flex items-center gap-2">
+        <span>💻</span>
+        <span>ABOUT_YVAN.exe</span>
+      </div>
+      <button class="bevel-btn win-control-btn" onclick="closeWindow('about')" onmousedown="event.stopPropagation()">×</button>
+    </div>
+    <div class="p-4 bg-[#C0C0C0] space-y-3 overflow-y-auto win-scroll max-h-[72vh] text-xs leading-relaxed">
+      <div class="bevel-in p-3 bg-white flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+        <img
+          src="https://placehold.co/160x160/111111/FFFFFF?text=SELF"
+          onerror="this.src='https://placehold.co/160x160/808080/FFFFFF?text=Y'"
+          alt="Autorretrato de Yvan"
+          class="w-24 h-24 object-cover border-2 border-[#111111] shrink-0"
+        />
+        <div class="space-y-1.5">
+          <h2 class="text-sm font-bold text-[#000080]">YVAN — Visual Artist & Designer</h2>
+          <p>
+            Arquivo vivo de pensamentos, imagens, experimentos gráficos e memórias acumuladas entre
+            cadernos de rascunho, câmeras compactas e telas antigas.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="bevel-in p-2.5 bg-white">
+          <div class="font-bold text-[#000080] mb-1">Área de atuação</div>
+          <p>Direção criativa, design gráfico, ilustração, fotografia experimental e projetos autorais.</p>
+        </div>
+        <div class="bevel-in p-2.5 bg-white">
+          <div class="font-bold text-[#000080] mb-1">Ferramentas</div>
+          <p>Nanquim, guache, 35mm film, Photoshop 5.5, Illustrator, scanners de mesa e HTML/CSS.</p>
+        </div>
+      </div>
+
+      <div class="bevel-in p-2.5 bg-white">
+        <div class="font-bold text-[#000080] mb-1">Filosofia artística</div>
+        <p>
+          Imperfeição tem memória. Em vez de polir tudo até desaparecer, este arquivo preserva o ruído,
+          a textura do papel e o instante exato em que uma ideia aconteceu.
+        </p>
+      </div>
+
+      <div class="flex justify-end">
+        <button class="bevel-btn px-4 py-1 font-bold" onclick="closeWindow('about')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING WINDOW: CONTACT.exe
+       ===================================================================== -->
+  <div id="win-contact" class="win-window bevel-out hidden" style="top: 110px; right: 8%; width: min(420px, calc(100vw - 24px));" onmousedown="focusWindow('contact')">
+    <div class="title-bar" data-drag="win-contact">
+      <div class="flex items-center gap-2">
+        <span>✉️</span>
+        <span>CONTACT.exe</span>
+      </div>
+      <button class="bevel-btn win-control-btn" onclick="closeWindow('contact')" onmousedown="event.stopPropagation()">×</button>
+    </div>
+    <div class="p-4 bg-[#C0C0C0] space-y-3 text-xs">
+      <div class="bevel-in p-3 bg-white space-y-2">
+        <p class="font-bold text-[#000080]">Direct Channels & Networks</p>
+        <p class="text-[#404040]">Para comissões, exposições, zines ou trocas de arquivo:</p>
+
+        <div class="space-y-1.5 pt-1">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="bevel-btn w-full px-3 py-2 flex items-center justify-between font-bold text-[#111111]">
+            <span>Instagram (@yvanmemoirs)</span>
+            <span>↗</span>
+          </a>
+          <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="bevel-btn w-full px-3 py-2 flex items-center justify-between font-bold text-[#111111]">
+            <span>Behance Portfolio</span>
+            <span>↗</span>
+          </a>
+          <a href="mailto:hello@yvanmemoirs.archive" class="bevel-btn w-full px-3 py-2 flex items-center justify-between font-bold text-[#111111]">
+            <span>E-mail (hello@yvanmemoirs.archive)</span>
+            <span>✉</span>
+          </a>
+          <a href="https://are.na" target="_blank" rel="noopener noreferrer" class="bevel-btn w-full px-3 py-2 flex items-center justify-between font-bold text-[#111111]">
+            <span>Are.na Channels</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button class="bevel-btn px-3 py-1" onclick="copyEmail()">Copy E-mail</button>
+        <button class="bevel-btn px-4 py-1 font-bold" onclick="closeWindow('contact')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING WINDOW: README.TXT
+       ===================================================================== -->
+  <div id="win-readme" class="win-window bevel-out hidden" style="top: 96px; left: 20%; width: min(460px, calc(100vw - 24px));" onmousedown="focusWindow('readme')">
+    <div class="title-bar" data-drag="win-readme">
+      <div class="flex items-center gap-2">
+        <span>📄</span>
+        <span>README.TXT - Notepad</span>
+      </div>
+      <button class="bevel-btn win-control-btn" onclick="closeWindow('readme')" onmousedown="event.stopPropagation()">×</button>
+    </div>
+    <div class="p-3 bg-[#C0C0C0] space-y-2.5">
+      <div class="bevel-in p-3 bg-white font-mono text-xs leading-relaxed whitespace-pre-line">YVAN MEMOIRS v0.98
+========================================
+A digital archive of thoughts, images and creations.
+
+- Click any image in the gallery to inspect metadata.
+- Switch between Grid, List, Location and Archive views.
+- Filter by ARTWORK, GRAPHIC DESIGN, PHOTOGRAPHY,
+  PROJECTS or MEMORIES.
+- Drag floating windows by their navy title bars.</div>
+      <div class="flex justify-end">
+        <button class="bevel-btn px-4 py-1 text-xs font-bold" onclick="closeWindow('readme')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL WINDOW: ITEM INSPECTOR
+       ===================================================================== -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/45 z-[180] hidden items-center justify-center p-3" onclick="closeModal()">
+    <div class="win-window bevel-out relative" style="position: relative; width: min(640px, 100%); max-height: 90vh;" onclick="event.stopPropagation()">
+      <div class="title-bar" style="cursor: default;">
+        <div class="flex items-center gap-2 truncate">
+          <span>🖼️</span>
+          <span id="modalTitle" class="truncate">MEMORY_VIEWER.exe</span>
+        </div>
+        <button class="bevel-btn win-control-btn" onclick="closeModal()">×</button>
+      </div>
+      <div class="p-4 bg-[#C0C0C0] overflow-y-auto win-scroll space-y-3 text-xs">
+        <div class="bevel-in p-2 bg-[#111111] flex items-center justify-center">
+          <img id="modalImg" src="" alt="" class="max-h-[52vh] w-auto max-w-full object-contain" />
+        </div>
+        <div class="bevel-in p-3 bg-white space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="modalProjectName" class="text-sm font-bold text-[#000080]"></h3>
+            <span id="modalYear" class="px-2 py-0.5 bg-[#DFDFDF] border border-[#808080] font-bold"></span>
+          </div>
+          <p id="modalDesc" class="text-[#111111] leading-relaxed"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#DFDFDF] text-[11px]">
+            <div><strong>Categoria:</strong> <span id="modalCategory"></span></div>
+            <div><strong>Local:</strong> <span id="modalLocation"></span></div>
+            <div class="sm:col-span-2"><strong>Notas:</strong> <span id="modalNotes"></span></div>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button class="bevel-btn px-4 py-1 font-bold" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       GOODBYE / EXIT DIALOG (NO alert()/confirm())
+       ===================================================================== -->
+  <div id="goodbyeModal" class="fixed inset-0 bg-black/45 z-[220] hidden items-center justify-center p-4" onclick="closeGoodbyeDialog()">
+    <div class="bevel-out w-full max-w-sm" onclick="event.stopPropagation()">
+      <div class="title-bar" style="cursor: default;">
+        <span>YVAN_MEMOIRS.exe</span>
+        <button class="bevel-btn win-control-btn" onclick="closeGoodbyeDialog()">×</button>
+      </div>
+      <div class="p-4 bg-[#C0C0C0] space-y-4 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">💾</span>
+          <p>Deseja realmente encerrar a sessão do arquivo <strong>YVAN_MEMOIRS.exe</strong>?</p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button class="bevel-btn px-3 py-1 font-bold" onclick="minimizeMain(); closeGoodbyeDialog();">Minimize</button>
+          <button class="bevel-btn px-3 py-1" onclick="closeGoodbyeDialog()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TASKBAR
+       ===================================================================== -->
+  <footer class="taskbar bevel-out">
+    <div class="flex items-center gap-1.5 overflow-x-auto">
+      <button id="startBtn" onclick="toggleStartMenu()" class="bevel-btn px-2.5 py-0.5 text-xs font-bold flex items-center gap-1.5 shrink-0">
+        <svg width="16" height="16" viewBox="0 0 16 16">
+          <rect x="1" y="1" width="6" height="6" fill="#FF0000"/>
+          <rect x="8" y="1" width="6" height="6" fill="#00AA00"/>
+          <rect x="1" y="8" width="6" height="6" fill="#0000FF"/>
+          <rect x="8" y="8" width="6" height="6" fill="#FFAA00"/>
+        </svg>
+        <span>Start</span>
+      </button>
+
+      <button id="task-main" onclick="restoreOrFocusMain()" class="bevel-btn pressed px-2.5 py-0.5 text-xs font-bold truncate max-w-[160px]">
+        YVAN_MEMOIRS.exe
+      </button>
+      <button id="task-about" onclick="openWindow('about')" class="bevel-btn hidden px-2.5 py-0.5 text-xs truncate max-w-[140px]">
+        ABOUT_YVAN.exe
+      </button>
+      <button id="task-contact" onclick="openWindow('contact')" class="bevel-btn hidden px-2.5 py-0.5 text-xs truncate max-w-[140px]">
+        CONTACT.exe
+      </button>
+      <button id="task-readme" onclick="openWindow('readme')" class="bevel-btn hidden px-2.5 py-0.5 text-xs truncate max-w-[130px]">
+        README.TXT
+      </button>
+    </div>
+
+    <div id="clockBox" class="bevel-in px-2.5 py-0.5 text-[11px] font-bold bg-[#C0C0C0] shrink-0">
+      00:00
+    </div>
+  </footer>
+
+  <!-- Start Menu -->
+  <div id="startMenu" class="fixed bottom-[38px] left-1 z-[240] bevel-out hidden w-56 p-1">
+    <div class="flex">
+      <div class="bg-[#000080] text-white font-bold text-xs px-1.5 py-2 flex items-end" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+        YVAN98
+      </div>
+      <div class="flex-1 py-1 text-xs">
+        <div class="menu-option font-bold" onclick="restoreOrFocusMain(); hideStartMenu();">
+          <span>📁 YVAN_MEMOIRS.exe</span>
+        </div>
+        <div class="menu-option" onclick="openWindow('about'); hideStartMenu();">
+          <span>💻 ABOUT_YVAN.exe</span>
+        </div>
+        <div class="menu-option" onclick="openWindow('contact'); hideStartMenu();">
+          <span>✉️ CONTACT.exe</span>
+        </div>
+        <div class="menu-option" onclick="openWindow('readme'); hideStartMenu();">
+          <span>📄 README.TXT</span>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-option" onclick="openRandomMemory(); hideStartMenu();">
+          <span>🎲 Random Memory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script>
+    /* =======================================================================
+       ARCHIVE DATA (12 CURATED ITEMS ACROSS 5 CATEGORIES)
+       ======================================================================= */
+    const ARCHIVE_ITEMS = [
+      {
+        id: 'mem-01',
+        title: 'Nocturne Ink Study #04',
+        category: 'ARTWORK',
+        year: '2025',
+        location: 'São Paulo, BR',
+        collection: 'Ink & Paper',
+        desc: 'Estudo em nanquim sobre papel algodão explorando sombras duras e luz de monitor.',
+        notes: 'Digitalizado a 600 DPI sem correção de contraste.',
+        img: 'https://placehold.co/600x720/111111/FFFFFF?text=ARTWORK+01'
+      },
+      {
+        id: 'mem-02',
+        title: 'SYSTEM_98 Poster Series',
+        category: 'GRAPHIC DESIGN',
+        year: '2025',
+        location: 'Curitiba, BR',
+        collection: 'Print & Zines',
+        desc: 'Cartaz tipográfico inspirado em manuais de software e tabelas ASCII.',
+        notes: 'Tiragem limitada de 50 cópias em risografia.',
+        img: 'https://placehold.co/600x800/000080/FFFFFF?text=GRAPHIC+02'
+      },
+      {
+        id: 'mem-03',
+        title: '35mm Rain on Glass',
+        category: 'PHOTOGRAPHY',
+        year: '2024',
+        location: 'Porto Alegre, BR',
+        collection: 'Night Roll',
+        desc: 'Registro noturno através do vidro traseiro de um ônibus urbano.',
+        notes: 'Filme Kodak Ultramax 400 puxado +1 stop.',
+        img: 'https://placehold.co/800x600/2B3A42/E0F2FE?text=PHOTO+03'
+      },
+      {
+        id: 'mem-04',
+        title: 'Tape Loop Capsule',
+        category: 'PROJECTS',
+        year: '2026',
+        location: 'Tremembé, BR',
+        collection: 'Sound & Object',
+        desc: 'Direção criativa e embalagem física para uma edição de fitas cassete experimentais.',
+        notes: 'Inclui encarte dobrável em papel reciclado.',
+        img: 'https://placehold.co/700x700/808080/FFFFFF?text=PROJECT+04'
+      },
+      {
+        id: 'mem-05',
+        title: 'Lan House Corner 2002',
+        category: 'MEMORIES',
+        year: '2023',
+        location: 'Campinas, BR',
+        collection: 'Early Web',
+        desc: 'Fragmento de memória sobre cabos trançados, cheiro de poeira e madrugadas online.',
+        notes: 'Arquivo recuperado de um CD-R gravado em 2004.',
+        img: 'https://placehold.co/800x560/008080/FFFFFF?text=MEMORY+05'
+      },
+      {
+        id: 'mem-06',
+        title: 'Gouache Horizon Sketch',
+        category: 'ARTWORK',
+        year: '2024',
+        location: 'Rio de Janeiro, BR',
+        collection: 'Ink & Paper',
+        desc: 'Pintura rápida em guache com paleta reduzida de azul cobalto e cinza.',
+        notes: 'Feito durante viagem de trem.',
+        img: 'https://placehold.co/640x640/1D4ED8/DBEAFE?text=ARTWORK+06'
+      },
+      {
+        id: 'mem-07',
+        title: 'CD-ROM Booklet Grid',
+        category: 'GRAPHIC DESIGN',
+        year: '2024',
+        location: 'Belo Horizonte, BR',
+        collection: 'Print & Zines',
+        desc: 'Sistema modular de grid para encartes de coletâneas independentes.',
+        notes: 'Tipografia condensada e caixas de 1px.',
+        img: 'https://placehold.co/720x540/C0C0C0/111111?text=GRAPHIC+07'
+      },
+      {
+        id: 'mem-08',
+        title: 'Concrete Escalator',
+        category: 'PHOTOGRAPHY',
+        year: '2025',
+        location: 'São Paulo, BR',
+        collection: 'Night Roll',
+        desc: 'Geometria brutalista capturada no fim da tarde.',
+        notes: 'Lente 28mm manual.',
+        img: 'https://placehold.co/600x750/404040/F3F4F6?text=PHOTO+08'
+      },
+      {
+        id: 'mem-09',
+        title: 'Desktop Altar v2',
+        category: 'PROJECTS',
+        year: '2026',
+        location: 'São Paulo, BR',
+        collection: 'Sound & Object',
+        desc: 'Instalação digital e física combinando monitor CRT, fita térmica e mini-alto-falantes.',
+        notes: 'Exibido em mostra independente.',
+        img: 'https://placehold.co/800x620/0F172A/38BDF8?text=PROJECT+09'
+      },
+      {
+        id: 'mem-10',
+        title: 'Ticket Stubs & Receipts',
+        category: 'MEMORIES',
+        year: '2025',
+        location: 'Lisboa, PT',
+        collection: 'Early Web',
+        desc: 'Composição escaneada com ingressos de cinema, metrô e anotações de bolso.',
+        notes: 'Parte do diário visual de outono.',
+        img: 'https://placehold.co/650x800/DFDFDF/111111?text=MEMORY+10'
+      },
+      {
+        id: 'mem-11',
+        title: 'Charcoal Mask Study',
+        category: 'ARTWORK',
+        year: '2023',
+        location: 'São Paulo, BR',
+        collection: 'Ink & Paper',
+        desc: 'Carvão comprimido sobre papel cinza.',
+        notes: 'Fixado com verniz fosco.',
+        img: 'https://placehold.co/700x780/18181B/E4E4E7?text=ARTWORK+11'
+      },
+      {
+        id: 'mem-12',
+        title: 'Subway Archive Index',
+        category: 'MEMORIES',
+        year: '2026',
+        location: 'Curitiba, BR',
+        collection: 'Early Web',
+        desc: 'Registro rápido de placas, setas e sinais urbanos.',
+        notes: 'Referência para futura identidade visual.',
+        img: 'https://placehold.co/800x580/1E3A8A/FFFFFF?text=MEMORY+12'
+      }
+    ];
+
+    /* =======================================================================
+       APPLICATION STATE
+       ======================================================================= */
+    const state = {
+      viewMode: 'grid',       // 'grid' | 'list' | 'location' | 'archive'
+      category: 'ALL',        // 'ALL' | 'ARTWORK' | 'GRAPHIC DESIGN' | 'PHOTOGRAPHY' | 'PROJECTS' | 'MEMORIES'
+      following: false,
+      followers: 1024,
+      crt: true,
+      sound: true,
+      zCounter: 60,
+      maximized: false
+    };
+
+    /* =======================================================================
+       RETRO SOUND FX (Web Audio API — zero external dependencies)
+       ======================================================================= */
+    function playClickSound() {
+      if (!state.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(760, ctx.currentTime);
+        gain.gain.setValueAtTime(0.02, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.04);
+      } catch (_) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    /* =======================================================================
+       TOAST NOTIFICATIONS (WIN98 STYLE)
+       ======================================================================= */
+    function pushToast(message) {
+      const stack = document.getElementById('toastStack');
+      const toast = document.createElement('div');
+      toast.className = 'bevel-out p-2.5 text-xs flex items-start gap-2 bg-[#C0C0C0]';
+      toast.innerHTML = `
+        <span class="font-bold text-[#000080]">ℹ</span>
+        <div class="flex-1 leading-snug">${escapeHtml(message)}</div>
+        <button class="bevel-btn px-1.5 text-[10px] font-bold" onclick="this.parentElement.remove()">×</button>
+      `;
+      stack.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =======================================================================
+       MENUS & DROPDOWNS
+       ======================================================================= */
+    let activeMenu = null;
+
+    function toggleMenu(name) {
+      playClickSound();
+      const target = document.getElementById('menu-' + name);
+      const isOpen = !target.classList.contains('hidden');
+      closeMenus();
+      if (!isOpen) {
+        target.classList.remove('hidden');
+        document.querySelector(`.menu-item[data-menu="${name}"]`).classList.add('open');
+        activeMenu = name;
+      }
+    }
+
+    function closeMenus() {
+      document.querySelectorAll('.menu-dropdown').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('open'));
+      activeMenu = null;
+    }
+
+    function toggleFollowDropdown(e) {
+      e.stopPropagation();
+      playClickSound();
+      const dd = document.getElementById('followDropdown');
+      dd.classList.toggle('hidden');
+    }
+
+    function hideFollowDropdown() {
+      document.getElementById('followDropdown').classList.add('hidden');
+    }
+
+    function toggleStartMenu() {
+      playClickSound();
+      document.getElementById('startMenu').classList.toggle('hidden');
+    }
+
+    function hideStartMenu() {
+      document.getElementById('startMenu').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.menu-item')) closeMenus();
+      if (!e.target.closest('#followMenuBtn') && !e.target.closest('#followDropdown')) hideFollowDropdown();
+      if (!e.target.closest('#startBtn') && !e.target.closest('#startMenu')) hideStartMenu();
+    });
+
+    /* =======================================================================
+       PROFILE FOLLOW INTERACTION
+       ======================================================================= */
+    function toggleFollow() {
+      playClickSound();
+      state.following = !state.following;
+      const btn = document.getElementById('followBtn');
+      const icon = document.getElementById('followIcon');
+      const label = document.getElementById('followLabel');
+      const statFollowers = document.getElementById('statFollowers');
+
+      if (state.following) {
+        state.followers += 1;
+        btn.classList.add('pressed');
+        icon.textContent = '✓';
+        label.textContent = 'Following';
+        pushToast('You are now following @yvanmemoirs.');
+      } else {
+        state.followers -= 1;
+        btn.classList.remove('pressed');
+        icon.textContent = '+';
+        label.textContent = 'Follow';
+        pushToast('Unfollowed @yvanmemoirs.');
+      }
+      statFollowers.textContent = state.followers.toLocaleString('en-US');
+    }
+
+    /* =======================================================================
+       VIEW MODES & CATEGORY FILTERS
+       ======================================================================= */
+    function setViewMode(mode) {
+      playClickSound();
+      state.viewMode = mode;
+
+      ['grid', 'list', 'location', 'archive'].forEach(m => {
+        const tab = document.getElementById('tab-' + m);
+        const check = document.getElementById('check-' + m);
+        if (tab) tab.classList.toggle('pressed', m === mode);
+        if (check) check.textContent = m === mode ? '✓' : '';
+      });
+
+      renderView();
+      updateStatus(`View switched to ${mode.toUpperCase()}`);
+    }
+
+    function setCategory(cat) {
+      playClickSound();
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isMatch = btn.dataset.cat === cat;
+        btn.classList.toggle('pressed', isMatch);
+        btn.classList.toggle('font-bold', isMatch);
+      });
+      renderView();
+      updateStatus(`Filter: ${cat}`);
+    }
+
+    function clearCategoryFilter() {
+      setCategory('ALL');
+      pushToast('Filters reset.');
+    }
+
+    function getFilteredItems() {
+      if (state.category === 'ALL') return ARCHIVE_ITEMS;
+      return ARCHIVE_ITEMS.filter(item => item.category === state.category);
+    }
+
+    function renderView() {
+      const container = document.getElementById('viewContainer');
+      const items = getFilteredItems();
+      document.getElementById('statPosts').textContent = items.length;
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-[#404040]">No memories found in this filter.</div>`;
+        return;
+      }
+
+      if (state.viewMode === 'grid') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${items.map(item => `
+              <article class="gallery-tile bevel-out p-1.5" onclick="openModal('${item.id}')">
+                <div class="relative bg-[#111111] aspect-[4/4] flex items-center justify-center overflow-hidden">
+                  <img
+                    src="${item.img}"
+                    onerror="this.src='https://placehold.co/600x600/C0C0C0/111111?text=FILE'"
+                    alt="${escapeHtml(item.title)}"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="tile-overlay">
+                    <div class="font-bold truncate">${escapeHtml(item.title)}</div>
+                    <div class="text-[10px] opacity-90">${escapeHtml(item.category)} • ${escapeHtml(item.year)}</div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.viewMode === 'list') {
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#C0C0C0] border-b-2 border-[#808080]">
+                  <th class="p-2">File</th>
+                  <th class="p-2">Category</th>
+                  <th class="p-2 hidden sm:table-cell">Location</th>
+                  <th class="p-2">Year</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map(item => `
+                  <tr class="border-b border-[#DFDFDF] hover:bg-[#000080] hover:text-white cursor-pointer" onclick="openModal('${item.id}')">
+                    <td class="p-2 font-bold">${escapeHtml(item.title)}</td>
+                    <td class="p-2">${escapeHtml(item.category)}</td>
+                    <td class="p-2 hidden sm:table-cell">${escapeHtml(item.location)}</td>
+                    <td class="p-2">${escapeHtml(item.year)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.viewMode === 'location') {
+        const grouped = {};
+        items.forEach(item => {
+          grouped[item.location] = grouped[item.location] || [];
+          grouped[item.location].push(item);
+        });
+        container.innerHTML = `
+          <div class="space-y-4">
+            ${Object.entries(grouped).map(([loc, list]) => `
+              <div class="bevel-out p-2.5">
+                <div class="font-bold text-xs text-[#000080] mb-2">⌖ ${escapeHtml(loc)} (${list.length})</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${list.map(item => `
+                    <div class="bevel-in p-1 bg-white cursor-pointer" onclick="openModal('${item.id}')">
+                      <img src="${item.img}" onerror="this.src='https://placehold.co/300x300/C0C0C0/111111?text=IMG'" alt="${escapeHtml(item.title)}" class="w-full h-24 object-cover" />
+                      <div class="text-[10px] font-bold truncate mt-1 px-1">${escapeHtml(item.title)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.viewMode === 'archive') {
+        const collections = {};
+        items.forEach(item => {
+          collections[item.collection] = collections[item.collection] || [];
+          collections[item.collection].push(item);
+        });
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${Object.entries(collections).map(([col, list]) => `
+              <div class="bevel-out p-3 space-y-2">
+                <div class="flex items-center justify-between border-b border-[#808080] pb-1">
+                  <span class="text-xs font-bold text-[#000080]">▣ ${escapeHtml(col)}</span>
+                  <span class="text-[11px] bg-white px-1.5 border border-[#808080]">${list.length} items</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${list.slice(0, 3).map(item => `
+                    <img
+                      src="${item.img}"
+                      onerror="this.src='https://placehold.co/200x200/C0C0C0/111111?text=ZIP'"
+                      alt="${escapeHtml(item.title)}"
+                      onclick="openModal('${item.id}')"
+                      class="w-full h-20 object-cover border border-[#404040] cursor-pointer"
+                    />
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* =======================================================================
+       MODAL INSPECTOR
+       ======================================================================= */
+    function openModal(id) {
+      playClickSound();
+      const item = ARCHIVE_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('modalTitle').textContent = `${item.id.toUpperCase()}.JPG — Viewer`;
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalImg').alt = item.title;
+      document.getElementById('modalProjectName').textContent = item.title;
+      document.getElementById('modalYear').textContent = item.year;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalLocation').textContent = item.location;
+      document.getElementById('modalNotes').textContent = item.notes;
+
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      pushToast('File successfully opened.');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function openRandomMemory() {
+      const randomItem = ARCHIVE_ITEMS[Math.floor(Math.random() * ARCHIVE_ITEMS.length)];
+      openModal(randomItem.id);
+      pushToast('New memory found!');
+    }
+
+    /* =======================================================================
+       WINDOW MANAGEMENT (OPEN, CLOSE, FOCUS, MINIMIZE, MAXIMIZE, DRAG)
+       ======================================================================= */
+    function focusWindow(key) {
+      state.zCounter += 1;
+      const el = key === 'main' ? document.getElementById('mainWindow') : document.getElementById('win-' + key);
+      if (el) el.style.zIndex = state.zCounter;
+
+      document.querySelectorAll('.taskbar .bevel-btn').forEach(b => {
+        if (b.id !== 'startBtn') b.classList.remove('pressed');
+      });
+      const taskBtn = document.getElementById('task-' + key);
+      if (taskBtn) taskBtn.classList.add('pressed');
+    }
+
+    function openWindow(key) {
+      playClickSound();
+      const win = document.getElementById('win-' + key);
+      const task = document.getElementById('task-' + key);
+      if (!win) return;
+      win.classList.remove('hidden');
+      if (task) task.classList.remove('hidden');
+      focusWindow(key);
+      updateStatus(`Opened ${key.toUpperCase()}`);
+    }
+
+    function closeWindow(key) {
+      playClickSound();
+      const win = document.getElementById('win-' + key);
+      const task = document.getElementById('task-' + key);
+      if (win) win.classList.add('hidden');
+      if (task) task.classList.add('hidden');
+    }
+
+    function minimizeMain() {
+      playClickSound();
+      document.getElementById('mainWindow').classList.add('hidden');
+      document.getElementById('task-main').classList.remove('pressed');
+    }
+
+    function restoreOrFocusMain() {
+      playClickSound();
+      const mainWin = document.getElementById('mainWindow');
+      mainWin.classList.remove('hidden');
+      focusWindow('main');
+    }
+
+    function toggleMaximizeMain() {
+      playClickSound();
+      const mainWin = document.getElementById('mainWindow');
+      state.maximized = !state.maximized;
+      mainWin.classList.toggle('main-maximized', state.maximized);
+      if (!state.maximized) {
+        mainWin.style.transform = 'translateX(-50%)';
+        mainWin.style.left = '50%';
+        mainWin.style.top = '20px';
+      } else {
+        mainWin.style.transform = 'none';
+      }
+    }
+
+    function showGoodbyeDialog() {
+      playClickSound();
+      const dlg = document.getElementById('goodbyeModal');
+      dlg.classList.remove('hidden');
+      dlg.classList.add('flex');
+    }
+
+    function closeGoodbyeDialog() {
+      const dlg = document.getElementById('goodbyeModal');
+      dlg.classList.add('hidden');
+      dlg.classList.remove('flex');
+    }
+
+    /* Dragging for floating windows */
+    function initWindowDragging() {
+      document.querySelectorAll('[data-drag]').forEach(bar => {
+        const winId = bar.getAttribute('data-drag');
+        const win = document.getElementById(winId);
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        bar.addEventListener('mousedown', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+          dragging = true;
+          const rect = win.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          win.style.transform = 'none';
+          win.style.right = 'auto';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const maxX = window.innerWidth - 80;
+          const maxY = window.innerHeight - 70;
+          const nextX = Math.max(0, Math.min(maxX, e.clientX - offsetX));
+          const nextY = Math.max(0, Math.min(maxY, e.clientY - offsetY));
+          win.style.left = nextX + 'px';
+          win.style.top = nextY + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+          dragging = false;
+        });
+      });
+    }
+
+    /* =======================================================================
+       OPTIONS & CLIPBOARD
+       ======================================================================= */
+    function toggleCRT() {
+      state.crt = !state.crt;
+      document.body.classList.toggle('crt-scanlines', state.crt);
+      document.getElementById('check-crt').textContent = state.crt ? '✓' : '';
+      pushToast(`CRT Scanlines ${state.crt ? 'ON' : 'OFF'}.`);
+    }
+
+    function toggleSoundFX() {
+      state.sound = !state.sound;
+      document.getElementById('check-sound').textContent = state.sound ? '✓' : '';
+      pushToast(`Retro sound ${state.sound ? 'enabled' : 'muted'}.`);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        pushToast(successMsg);
+      } catch (_) {
+        pushToast('Copy failed.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyArchiveUrl() {
+      copyTextFallback(window.location.href, 'Archive URL copied to clipboard.');
+    }
+
+    function copyEmail() {
+      copyTextFallback('hello@yvanmemoirs.archive', 'E-mail copied to clipboard.');
+    }
+
+    function updateStatus(msg) {
+      document.getElementById('statusText').textContent = msg;
+    }
+
+    /* =======================================================================
+       CLOCK & INITIALIZATION
+       ======================================================================= */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clockBox').textContent = `${hh}:${mm}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderView();
+      initWindowDragging();
+      updateClock();
+      setInterval(updateClock, 15000);
+      pushToast('Welcome to Yvan Memoirs.');
+    });
+  </script>
+</body>
+</html>
